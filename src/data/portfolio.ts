@@ -310,7 +310,7 @@ export const featuredProjects: ProjectItem[] = [
     title: 'Inspigo',
     description:
       'Inspigo is a learning application that provides audio content in the form of inspiring podcasts from professionals and experts in various fields. This content focuses on self-development and career, covering a variety of topics around relevant skills and knowledge. Inspigo aims to provide a flexible and easily accessible learning experience, allowing users to listen to podcasts anytime and anywhere.',
-    logoUrl: '/images/inspigo-logo.png',
+    logoUrl: '/images/inspigo-logo.jpg',
     logoAlt: 'Inspigo Logo',
     technologies: ['UIKit', 'XIB', 'In-app Purchase', 'Cocoapods', 'Core Data', 'AVKit'],
     liveUrl: 'https://apps.apple.com/id/app/inspigo-learning-experience/id1294193080',
