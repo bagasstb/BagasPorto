@@ -300,7 +300,7 @@ export const featuredProjects: ProjectItem[] = [
     title: 'TIX.ID',
     description:
       'TIX.ID is an entertainment application that provides movie and event ticket booking services. It allows users to browse movies, check schedules, book tickets, and manage their bookings. The app also features a user-friendly interface, secure payment options, and personalized recommendations based on user preferences.',
-    logoUrl: '/images/tixid-logo.webp',
+    logoUrl: '/images/tixid-logo.png',
     logoAlt: 'TIX.ID Logo',
     technologies: ['SwiftUI', 'Core Data', 'CloudKit', 'Combine', 'UserNotifications'],
     liveUrl: 'https://apps.apple.com/id/app/tix-id/id1362497752',
