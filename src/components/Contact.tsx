@@ -11,14 +11,14 @@ const Contact = () => {
     name: '',
     email: '',
     subject: '',
-    message: ''
+    message: '',
   })
   const [status, setStatus] = useState<FormStatus>('idle')
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     })
   }
 
@@ -49,111 +49,84 @@ const Contact = () => {
     }
   }
 
-  const contactInfo: { icon: React.ReactNode; title: string; value: string; link?: string }[] = [
-    {
-      icon: <Mail className="w-5 h-5" />,
-      title: "Email",
-      value: profile.email,
-      link: `mailto:${profile.email}`
-    },
-    {
-      icon: <MapPin className="w-5 h-5" />,
-      title: "Location",
-      value: profile.location
-    }
-  ]
+  const inputClass =
+    'w-full px-4 py-3 rounded-2xl text-sm bg-white/80 dark:bg-black/35 border border-black/10 dark:border-white/10 text-[#1D1D1F] dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 outline-none transition-all'
 
   return (
-    <section id="contact" className="py-24 relative z-10">
-      <div className="container-max section-padding">
-        <div className="max-w-6xl mx-auto">
-          <Reveal className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 tracking-tight">
-              Get In Touch
-            </h2>
-            <p className="text-lg text-gray-400 max-w-2xl mx-auto font-light leading-relaxed">
-              I'm always open to discussing new iOS projects, interesting app ideas, 
-              or just having a chat about mobile development and Apple technologies.
-            </p>
-          </Reveal>
+    <section id="contact" className="section-padding scroll-mt-24">
+      <div className="container-max">
+        <Reveal>
+          <div className="bento-card-tinted rounded-[32px] p-7 sm:p-10 lg:p-12">
+            <div className="grid lg:grid-cols-12 gap-10 items-start">
+              {/* Left Copy & Direct Contact */}
+              <div className="lg:col-span-5 space-y-6">
+                <div className="space-y-3">
+                  <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#1D1D1F] dark:text-[#F5F5F7]">
+                    Let&apos;s build your next iOS app.
+                  </h2>
+                  <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                    Open for senior iOS roles, product collaborations, and consulting. Drop a message and I&apos;ll get back to you soon.
+                  </p>
+                </div>
 
-          <div className="grid lg:grid-cols-2 gap-12">
-            {/* Contact Information */}
-            <Reveal delay={150}>
-              <h3 className="text-2xl font-bold text-white mb-6">
-                Let's Connect
-              </h3>
-              <p className="text-gray-400 mb-8 font-light leading-relaxed">
-                Feel free to reach out if you have any questions, want to collaborate 
-                on an iOS project, or just want to say hello. I'll get back to you as soon as possible!
-              </p>
+                <div className="flex flex-col gap-3">
+                  <a
+                    href={`mailto:${profile.email}`}
+                    className="inline-flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/80 dark:bg-white/5 border border-black/10 dark:border-white/10 text-sm font-medium text-[#1D1D1F] dark:text-white hover:border-primary-500/45 transition-colors w-fit"
+                  >
+                    <Mail size={17} className="text-primary-700 dark:text-primary-400" />
+                    {profile.email}
+                  </a>
+                  <span className="inline-flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/60 dark:bg-white/5 border border-black/5 dark:border-white/10 text-sm text-zinc-600 dark:text-zinc-300 w-fit">
+                    <MapPin size={17} className="text-primary-700 dark:text-primary-400" />
+                    {profile.location}
+                  </span>
+                </div>
 
-              <div className="space-y-6 mb-10">
-                {contactInfo.map((info) => (
-                  <div key={info.title} className="flex items-center group">
-                    <div className="flex items-center justify-center w-14 h-14 bg-white/5 border border-white/10 text-primary-400 rounded-2xl mr-5 transition-all duration-300 group-hover:scale-110 group-hover:bg-primary-500/10">
-                      {info.icon}
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-white mb-1">{info.title}</h4>
-                      {info.link ? (
-                        <a
-                          href={info.link}
-                          className="text-gray-400 font-light hover:text-primary-400 transition-colors duration-200"
-                        >
-                          {info.value}
-                        </a>
-                      ) : (
-                        <p className="text-gray-400 font-light">{info.value}</p>
-                      )}
-                    </div>
-                  </div>
-                ))}
+                <div className="flex items-center gap-3 pt-1">
+                  <a
+                    href={profile.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn"
+                    className="w-11 h-11 rounded-2xl bg-white/80 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-zinc-700 dark:text-zinc-300 hover:text-primary-700 dark:hover:text-primary-400 hover:border-primary-500/40 transition-all"
+                  >
+                    <FaLinkedin size={19} />
+                  </a>
+                  <a
+                    href={profile.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub"
+                    className="w-11 h-11 rounded-2xl bg-white/80 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-zinc-700 dark:text-zinc-300 hover:text-primary-700 dark:hover:text-primary-400 hover:border-primary-500/40 transition-all"
+                  >
+                    <FaGithub size={19} />
+                  </a>
+                </div>
               </div>
 
-              <div className="flex space-x-5">
-                <a
-                  href={profile.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  className="flex items-center justify-center w-14 h-14 bg-white/5 border border-white/10 text-gray-300 rounded-2xl hover:text-white hover:bg-white/10 hover:scale-110 transition-all duration-300"
-                >
-                  <FaLinkedin size={22} />
-                </a>
-                <a
-                  href={profile.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub"
-                  className="flex items-center justify-center w-14 h-14 bg-white/5 border border-white/10 text-gray-300 rounded-2xl hover:text-white hover:bg-white/10 hover:scale-110 transition-all duration-300"
-                >
-                  <FaGithub size={22} />
-                </a>
-              </div>
-            </Reveal>
-
-            {/* Contact Form */}
-            <Reveal delay={300}>
-              <div className="glass-card p-10">
+              {/* Right Netlify Form */}
               <form
                 name="contact"
                 method="POST"
                 data-netlify="true"
                 data-netlify-honeypot="bot-field"
                 onSubmit={handleSubmit}
-                className="space-y-6"
+                className="lg:col-span-7 space-y-4"
               >
                 <input type="hidden" name="form-name" value="contact" />
                 <p className="hidden">
                   <label>
-                    Don't fill this out: <input name="bot-field" />
+                    Don&apos;t fill this out: <input name="bot-field" />
                   </label>
                 </p>
 
-                <div className="grid md:grid-cols-2 gap-6">
+                <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-2">
+                    <label
+                      htmlFor="name"
+                      className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5"
+                    >
                       Name
                     </label>
                     <input
@@ -163,12 +136,15 @@ const Contact = () => {
                       value={formData.name}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 bg-white/5 border border-white/10 text-white rounded-xl focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition-all duration-200 outline-none placeholder-gray-600"
+                      className={inputClass}
                       placeholder="Your name"
                     />
                   </div>
                   <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">
+                    <label
+                      htmlFor="email"
+                      className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5"
+                    >
                       Email
                     </label>
                     <input
@@ -178,14 +154,17 @@ const Contact = () => {
                       value={formData.email}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 bg-white/5 border border-white/10 text-white rounded-xl focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition-all duration-200 outline-none placeholder-gray-600"
+                      className={inputClass}
                       placeholder="your.email@example.com"
                     />
                   </div>
                 </div>
-                
+
                 <div>
-                  <label htmlFor="subject" className="block text-sm font-medium text-gray-300 mb-2">
+                  <label
+                    htmlFor="subject"
+                    className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5"
+                  >
                     Subject
                   </label>
                   <input
@@ -195,13 +174,16 @@ const Contact = () => {
                     value={formData.subject}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 bg-white/5 border border-white/10 text-white rounded-xl focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition-all duration-200 outline-none placeholder-gray-600"
+                    className={inputClass}
                     placeholder="What's this about?"
                   />
                 </div>
-                
+
                 <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-gray-300 mb-2">
+                  <label
+                    htmlFor="message"
+                    className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5"
+                  >
                     Message
                   </label>
                   <textarea
@@ -210,45 +192,44 @@ const Contact = () => {
                     value={formData.message}
                     onChange={handleChange}
                     required
-                    rows={5}
-                    className="w-full px-4 py-3 bg-white/5 border border-white/10 text-white rounded-xl focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition-all duration-200 outline-none resize-none placeholder-gray-600"
+                    rows={4}
+                    className={`${inputClass} resize-none`}
                     placeholder="Tell me about your iOS project or just say hello!"
-                  ></textarea>
+                  />
                 </div>
 
                 {status === 'success' && (
-                  <div className="flex items-start gap-3 p-4 rounded-xl bg-green-500/10 border border-green-500/30 text-green-300 text-sm">
+                  <div className="flex items-start gap-3 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-sm">
                     <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
-                    <p>Thank you! Your message has been sent. I'll get back to you soon.</p>
+                    <p>Thank you! Your message has been sent. I&apos;ll get back to you soon.</p>
                   </div>
                 )}
 
                 {status === 'error' && (
-                  <div className="flex items-start gap-3 p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm">
+                  <div className="flex items-start gap-3 p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-300 text-sm">
                     <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
                     <p>
                       Sorry, something went wrong while sending your message. Please email me directly at{' '}
-                      <a href={`mailto:${profile.email}`} className="underline hover:text-white">
+                      <a href={`mailto:${profile.email}`} className="underline font-medium">
                         {profile.email}
                       </a>
                       .
                     </p>
                   </div>
                 )}
-                
+
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="w-full btn-primary justify-center disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="w-full sm:w-auto btn-primary text-sm sm:text-[15px] disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                  <Send size={20} />
-                  {status === 'submitting' ? 'Sending...' : 'Send Message'}
+                  <Send size={17} />
+                  {status === 'submitting' ? 'Sending...' : 'Send a Message'}
                 </button>
               </form>
-              </div>
-            </Reveal>
+            </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   )

@@ -67,10 +67,20 @@ export const profile: ProfileInfo = {
 
 export const experiences: ExperienceItem[] = [
   {
+    title: 'Senior iOS Engineer',
+    company: 'TIX.ID',
+    location: 'Jakarta, Indonesia',
+    period: 'May 2026 - Present',
+    description: [
+      'Developed Native Ads support for ad placements across multiple app sections using dedicated ad-tagged cards.',
+      'Integrated Cinépolis food ordering into the TIX Food feature.',
+    ],
+  },
+  {
     title: 'iOS Engineer',
     company: 'TIX.ID',
     location: 'Jakarta, Indonesia',
-    period: 'Nov 22 - Present',
+    period: 'Nov 2022 - May 2026',
     sections: [
       {
         title: 'Feature',

@@ -1,103 +1,146 @@
-import { Code, Users, Lightbulb, Target } from 'lucide-react'
+import { Code, Users, TrendingUp, Sparkles, ArrowUpRight, MapPin } from 'lucide-react'
 import { profile } from '../data/portfolio'
 import Reveal from './Reveal'
 
-const About = () => {
-  const highlights = [
-    {
-      icon: <Code className="w-6 h-6" />,
-      title: "Clean Architecture",
-      description: "Writing maintainable, scalable Swift code following industry best practices."
-    },
-    {
-      icon: <Users className="w-6 h-6" />,
-      title: "Collaborator",
-      description: "Thriving in agile environments and cross-functional teams."
-    },
-    {
-      icon: <Lightbulb className="w-6 h-6" />,
-      title: "Problem Solver",
-      description: "Engineering creative solutions to complex mobile challenges."
-    },
-    {
-      icon: <Target className="w-6 h-6" />,
-      title: "User-Centric",
-      description: "Obsessed with delivering pixel-perfect, liquid-smooth UX."
-    }
-  ]
+const focusAreas = ['SwiftUI & UIKit', 'Modular SPM', 'Payments & Growth', 'Apple HIG']
 
+const highlights = [
+  {
+    icon: Code,
+    title: 'Clean Architecture',
+    description: 'VIPER, Modular SPM, & Swift Testing for maintainable codebases.',
+    accent: 'teal' as const,
+  },
+  {
+    icon: Users,
+    title: 'Product-Minded',
+    description: 'Partnering closely with product & design squads from MVP to scale.',
+    accent: 'indigo' as const,
+  },
+  {
+    icon: TrendingUp,
+    title: 'Payments & Scale',
+    description: 'DANA PG, e-wallets, QRIS, MoEngage, & Native Ads.',
+    accent: 'teal' as const,
+  },
+  {
+    icon: Sparkles,
+    title: 'Apple Craft',
+    description: 'Fluid animations and intuitive UX aligned with Apple HIG.',
+    accent: 'indigo' as const,
+  },
+]
+
+const About = () => {
   return (
-    <section id="about" className="py-24 relative z-10 border-t border-white/5 bg-background/20 backdrop-blur-sm">
-      <div className="container-max section-padding">
-        <div className="max-w-5xl mx-auto">
-          
-          <Reveal className="text-center mb-20">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 tracking-tight">
-              About Me
-            </h2>
-            <p className="text-xl text-gray-400 max-w-3xl mx-auto font-light leading-relaxed">
-              Passionate iOS developer with expertise in Swift, SwiftUI, and UIKit,
-              committed to creating exceptional mobile experiences for Apple platforms.
-            </p>
+    <section id="about" className="section-padding scroll-mt-24">
+      <div className="container-max">
+        <Reveal className="text-center mb-10 sm:mb-12">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#1D1D1F] dark:text-[#F5F5F7] mb-3">
+            About &amp; Craft
+          </h2>
+          <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto">
+            Building scalable, pixel-perfect apps for the Apple ecosystem.
+          </p>
+        </Reveal>
+
+        {/* Row 1: Journey + Profile Card */}
+        <div className="grid lg:grid-cols-12 gap-5 mb-5">
+          <Reveal className="lg:col-span-7">
+            <div className="bento-card h-full p-7 sm:p-8 flex flex-col justify-center gap-4">
+              <span className="text-xs font-bold tracking-[0.14em] uppercase text-primary-700 dark:text-primary-400">
+                My Journey
+              </span>
+              <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1D1D1F] dark:text-[#F5F5F7]">
+                End-to-end iOS craftsmanship
+              </h3>
+              <p className="text-sm sm:text-[15px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                I build native iOS applications using Swift, SwiftUI, and UIKit — owning the full lifecycle from modular architecture and unit testing to App Store release.
+              </p>
+              <p className="text-sm sm:text-[15px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Focused on clean, maintainable codebases, Apple Human Interface Guidelines, and collaborating with cross-functional squads to deliver smooth experiences at scale.
+              </p>
+              <div className="flex flex-wrap gap-2.5 pt-2">
+                {focusAreas.map((area) => (
+                  <span
+                    key={area}
+                    className="pill-surface px-3.5 py-1.5 rounded-full text-xs font-medium text-zinc-800 dark:text-zinc-200"
+                  >
+                    {area}
+                  </span>
+                ))}
+              </div>
+            </div>
           </Reveal>
 
-          <div className="grid md:grid-cols-2 gap-12 items-center mb-20">
-            <Reveal delay={150}>
-              <div className="glass-card w-full aspect-[4/5] md:h-[450px] overflow-hidden p-2">
+          <Reveal delay={120} className="lg:col-span-5">
+            <div className="bento-card-tinted h-full p-6 sm:p-7 flex flex-col justify-between gap-5">
+              <div className="overflow-hidden rounded-2xl border border-black/10 dark:border-white/10 aspect-[16/10] bg-zinc-200 dark:bg-zinc-900">
                 <img
                   src="/profile-photo.jpg"
-                  alt="Satrio Bagaskoro with team"
+                  alt="Satrio Teleng Bagaskoro with team"
                   loading="lazy"
-                  className="w-full h-full object-cover object-left md:object-center rounded-2xl grayscale hover:grayscale-0 transition-all duration-700"
+                  className="w-full h-full object-cover object-left md:object-center transition-transform duration-500 hover:scale-[1.03]"
                 />
               </div>
-            </Reveal>
-            
-            <Reveal delay={300}>
-              <div className="glass-card p-10">
-                <h3 className="text-2xl font-bold text-white mb-6">
-                  My Journey
-                </h3>
-                <div className="space-y-4 text-gray-400 font-light leading-relaxed mb-8">
-                  <p>
-                    As a dedicated iOS developer, I specialize in building native iOS applications
-                    using Swift and SwiftUI. My experience spans across the entire iOS development
-                    lifecycle, from concept to App Store deployment.
-                  </p>
-                  <p>
-                    I'm passionate about staying up-to-date with the latest iOS technologies,
-                    Apple's Human Interface Guidelines, and continuously improving my skills
-                    to deliver high-quality mobile applications.
-                  </p>
-                </div>
-                <a
-                  href={profile.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary"
-                >
-                  View LinkedIn
-                </a>
-              </div>
-            </Reveal>
-          </div>
 
-          <Reveal delay={200} className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {highlights.map((item) => (
-              <div key={item.title} className="glass-card p-8 group">
-                <div className="inline-flex items-center justify-center w-14 h-14 bg-white/5 text-primary-400 rounded-2xl mb-6 transition-all duration-500 group-hover:scale-110 group-hover:bg-primary-500/20">
-                  {item.icon}
+              <div className="space-y-3">
+                <div>
+                  <h3 className="text-lg sm:text-xl font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                    {profile.name}
+                  </h3>
+                  <p className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-0.5">
+                    <MapPin size={14} className="text-primary-700 dark:text-primary-400" />
+                    {profile.location} · GMT+7
+                  </p>
                 </div>
-                <h4 className="text-xl font-semibold text-white mb-3">
-                  {item.title}
-                </h4>
-                <p className="text-gray-400 text-sm font-light leading-relaxed">
-                  {item.description}
-                </p>
+
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-primary-100 text-primary-700 border border-primary-500/25 dark:bg-primary-500/15 dark:text-primary-400 dark:border-primary-400/25">
+                    Open to Senior iOS Opportunities
+                  </span>
+                  <a
+                    href={profile.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="pill-surface inline-flex items-center gap-1 px-4 py-1.5 rounded-full text-xs font-medium text-[#1D1D1F] dark:text-[#F5F5F7] hover:border-primary-500/40 transition-colors"
+                  >
+                    View LinkedIn
+                    <ArrowUpRight size={13} />
+                  </a>
+                </div>
               </div>
-            ))}
+            </div>
           </Reveal>
-          
+        </div>
+
+        {/* Row 2: 4 Highlights Bento */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          {highlights.map((item, index) => {
+            const Icon = item.icon
+            const isTeal = item.accent === 'teal'
+            return (
+              <Reveal key={item.title} delay={index * 80}>
+                <div className="bento-card h-full p-5 sm:p-6 flex flex-col gap-3">
+                  <div
+                    className={`w-10 h-10 rounded-xl flex items-center justify-center ${
+                      isTeal
+                        ? 'bg-primary-100 text-primary-700 dark:bg-primary-500/15 dark:text-primary-400'
+                        : 'bg-indigo-100 text-indigo-700 dark:bg-accent-500/15 dark:text-accent-400'
+                    }`}
+                  >
+                    <Icon size={19} />
+                  </div>
+                  <h4 className="text-sm sm:text-base font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                    {item.title}
+                  </h4>
+                  <p className="text-xs sm:text-[13px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+              </Reveal>
+            )
+          })}
         </div>
       </div>
     </section>

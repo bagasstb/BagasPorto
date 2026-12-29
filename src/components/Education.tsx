@@ -1,73 +1,53 @@
 import { useState } from 'react'
-import { GraduationCap, Calendar, Award } from 'lucide-react'
+import { GraduationCap } from 'lucide-react'
 import { educations } from '../data/portfolio'
 import Reveal from './Reveal'
 
 const Education = () => {
-    const [failedLogos, setFailedLogos] = useState<Record<string, boolean>>({})
+  const [failedLogos, setFailedLogos] = useState<Record<string, boolean>>({})
 
-    return (
-        <section id="education" className="py-24 relative z-10 border-t border-white/5 bg-background/20 backdrop-blur-sm">
-            <div className="container-max section-padding">
-                <div className="max-w-4xl mx-auto">
-                    <Reveal className="text-center mb-16">
-                        <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 tracking-tight">
-                            Education
-                        </h2>
-                        <p className="text-lg text-gray-400 max-w-2xl mx-auto font-light leading-relaxed">
-                            My academic background and educational achievements that laid the foundation for my career in technology.
-                        </p>
-                    </Reveal>
+  return (
+    <Reveal className="h-full">
+      <div id="education" className="bento-card h-full p-6 sm:p-7 flex flex-col gap-5 scroll-mt-24">
+        <h2 className="text-xl font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
+          Education
+        </h2>
 
-                    <div className="space-y-8">
-                        {educations.map((edu, index) => (
-                            <Reveal key={edu.institution} delay={index * 150}>
-                                <div className="glass-card p-8 lg:p-10 hover:scale-[1.01] transition-transform duration-500">
-                                    <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-6">
-                                        <div className="flex items-start mb-4 md:mb-0">
-                                            <div className="w-16 h-16 rounded-2xl bg-white flex items-center justify-center mr-5 flex-shrink-0 shadow-xl overflow-hidden p-1 border border-white/10">
-                                                {failedLogos[edu.institution] ? (
-                                                    <GraduationCap className="w-8 h-8 text-primary-500" />
-                                                ) : (
-                                                    <img
-                                                        src={edu.logo}
-                                                        alt={`${edu.institution} logo`}
-                                                        loading="lazy"
-                                                        className="w-full h-full object-contain"
-                                                        onError={() =>
-                                                            setFailedLogos((prev) => ({ ...prev, [edu.institution]: true }))
-                                                        }
-                                                    />
-                                                )}
-                                            </div>
-                                            <div>
-                                                <h3 className="text-2xl font-bold text-white mb-2">
-                                                    {edu.institution}
-                                                </h3>
-                                                <div className="flex items-center text-primary-400 mb-2">
-                                                    <GraduationCap className="w-5 h-5 mr-2" />
-                                                    <span className="font-semibold tracking-wide">{edu.degree}</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div className="flex items-center text-gray-300 bg-white/5 border border-white/10 px-4 py-2 rounded-full text-sm font-medium shadow-sm backdrop-blur-sm mt-2 md:mt-0">
-                                            <Calendar className="w-4 h-4 mr-2 text-gray-400" />
-                                            <span>{edu.period}</span>
-                                        </div>
-                                    </div>
-
-                                    <div className="flex items-center text-gray-300 font-medium pl-[84px] md:pl-[84px]">
-                                        <Award className="w-5 h-5 mr-3 text-primary-500 drop-shadow-[0_0_8px_rgba(20,184,166,0.6)]" />
-                                        <span>Grade: {edu.grade}</span>
-                                    </div>
-                                </div>
-                            </Reveal>
-                        ))}
-                    </div>
-                </div>
+        <div className="space-y-5">
+          {educations.map((edu) => (
+            <div key={edu.institution} className="flex items-start gap-4">
+              <div className="w-12 h-12 rounded-xl bg-white p-1 border border-black/10 shadow-sm flex items-center justify-center flex-shrink-0 overflow-hidden">
+                {failedLogos[edu.institution] ? (
+                  <GraduationCap className="w-6 h-6 text-primary-600" />
+                ) : (
+                  <img
+                    src={edu.logo}
+                    alt={`${edu.institution} logo`}
+                    loading="lazy"
+                    className="w-full h-full object-contain"
+                    onError={() =>
+                      setFailedLogos((prev) => ({ ...prev, [edu.institution]: true }))
+                    }
+                  />
+                )}
+              </div>
+              <div className="min-w-0">
+                <h3 className="text-[15px] font-semibold text-[#1D1D1F] dark:text-zinc-100">
+                  {edu.institution}
+                </h3>
+                <p className="text-xs sm:text-[13px] text-zinc-600 dark:text-zinc-400 mt-0.5 leading-snug">
+                  {edu.degree}
+                </p>
+                <p className="text-xs text-zinc-500 dark:text-zinc-500 mt-1">
+                  {edu.period} · GPA {edu.grade}
+                </p>
+              </div>
             </div>
-        </section>
-    )
+          ))}
+        </div>
+      </div>
+    </Reveal>
+  )
 }
 
 export default Education
