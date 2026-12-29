@@ -1,53 +1,12 @@
+import type { ReactNode } from 'react'
 import { SiSwift, SiXcode, SiApple, SiFirebase, SiGithub, SiCocoapods, SiAppstore, SiMapbox, SiApollographql, SiGooglemaps, SiJenkins, SiCircleci } from "react-icons/si";
 import { FaCheckCircle, FaSnapchatGhost, FaRegEye, FaStream, FaFan } from "react-icons/fa";
 import { GiSnake, GiAstronautHelmet } from "react-icons/gi";
+import { skillCategories } from '../data/portfolio'
+import Reveal from './Reveal'
 
 const Skills = () => {
-  const skillCategories = [
-    {
-      title: "iOS Development",
-      skills: [
-        { name: "Swift" },
-        { name: "SwiftUI" },
-        { name: "UIKit" },
-        { name: "Xcode" },
-        { name: "Core Data" },
-        { name: "XCTest" },
-        { name: "Swift Testing" },
-        { name: "UI Test" }
-      ]
-    },
-    {
-      title: "Frameworks",
-      skills: [
-        { name: "Foundation" },
-        { name: "AVFoundation" },
-        { name: "Core Animation" },
-        { name: "In-App Purchase" },
-        { name: "Google Maps API" },
-        { name: "Snapkit" },
-        { name: "Core Location" },
-        { name: "Midtrans" },
-        { name: "RxSwift" }
-      ]
-    },
-    {
-      title: "Tools & Technologies",
-      skills: [
-        { name: "Git" },
-        { name: "RESTful APIs" },
-        { name: "Firebase" },
-        { name: "TestFlight" },
-        { name: "App Store Connect" },
-        { name: "CocoaPods/SPM" },
-        { name: "Jenkins" },
-        { name: "Proxyman" },
-        { name: "CircleCi" }
-      ]
-    }
-  ]
-
-  const skillIconMap: { [key: string]: JSX.Element | undefined } = {
+  const skillIconMap: { [key: string]: ReactNode | undefined } = {
     "CircleCi": <SiCircleci className="w-5 h-5 mr-2 text-white" />,
     "Proxyman": <GiAstronautHelmet className="w-5 h-5 mr-2 text-teal-400" />,
     "Swift": <SiSwift className="w-5 h-5 mr-2 text-orange-500" />,
@@ -80,7 +39,7 @@ const Skills = () => {
     <section id="skills" className="py-24 relative z-10 border-t border-white/5 bg-background/20 backdrop-blur-sm">
       <div className="container-max section-padding">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16 animate-fade-in-up">
+          <Reveal className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 tracking-tight">
               Skills & Technologies
             </h2>
@@ -88,26 +47,28 @@ const Skills = () => {
               A comprehensive overview of my iOS development skills and proficiency levels
               across various Apple technologies and frameworks.
             </p>
-          </div>
+          </Reveal>
 
           <div className="grid lg:grid-cols-3 gap-8">
             {skillCategories.map((category, index) => (
-              <div key={index} className="glass-card p-8 lg:p-10 hover:scale-[1.02] transition-transform duration-500 animate-fade-in-up" style={{ animationDelay: `${index * 0.2}s` }}>
-                <h3 className="text-2xl font-bold text-white mb-8 text-center text-opacity-90 tracking-wide">
-                  {category.title}
-                </h3>
-                <div className="flex flex-wrap gap-3 justify-center">
-                  {category.skills.map((skill, idx) => (
-                    <span
-                      key={idx}
-                      className="flex items-center px-4 py-2 bg-white/5 text-gray-200 text-sm rounded-full font-medium border border-white/10 shadow-sm hover:border-primary-500/50 hover:bg-primary-500/10 hover:text-white transition-all duration-300"
-                    >
-                      {skillIconMap[skill.name] ?? null}
-                      {skill.name}
-                    </span>
-                  ))}
+              <Reveal key={category.title} delay={index * 150}>
+                <div className="glass-card h-full p-8 lg:p-10 hover:scale-[1.02] transition-transform duration-500">
+                  <h3 className="text-2xl font-bold text-white/90 mb-8 text-center tracking-wide">
+                    {category.title}
+                  </h3>
+                  <div className="flex flex-wrap gap-3 justify-center">
+                    {category.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="flex items-center px-4 py-2 bg-white/5 text-gray-200 text-sm rounded-full font-medium border border-white/10 shadow-sm hover:border-primary-500/50 hover:bg-primary-500/10 hover:text-white transition-all duration-300"
+                      >
+                        {skillIconMap[skill] ?? null}
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>

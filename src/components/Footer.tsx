@@ -1,4 +1,6 @@
-import { Heart, Github, Linkedin, Mail } from 'lucide-react'
+import { Heart, Mail } from 'lucide-react'
+import { FaGithub, FaLinkedin } from 'react-icons/fa'
+import { profile } from '../data/portfolio'
 
 const Footer = () => {
   const currentYear = new Date().getFullYear()
@@ -19,23 +21,26 @@ const Footer = () => {
               </p>
               <div className="flex space-x-4">
                 <a
-                  href="https://www.linkedin.com/in/satrio-teleng-bagaskoro-077473126"
+                  href={profile.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="LinkedIn"
                   className="flex items-center justify-center w-10 h-10 bg-white/5 border border-white/10 text-gray-400 rounded-full hover:text-white hover:border-white/20 hover:bg-white/10 transition-all duration-300 "
                 >
-                  <Linkedin size={18} />
+                  <FaLinkedin size={18} />
                 </a>
                 <a
-                  href="https://github.com/bagasstb"
+                  href={profile.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="GitHub"
                   className="flex items-center justify-center w-10 h-10 bg-white/5 border border-white/10 text-gray-400 rounded-full hover:text-white hover:border-white/20 hover:bg-white/10 transition-all duration-300"
                 >
-                  <Github size={18} />
+                  <FaGithub size={18} />
                 </a>
                 <a
-                  href="mailto:satrio.bagaskoro@email.com"
+                  href={`mailto:${profile.email}`}
+                  aria-label="Email"
                   className="flex items-center justify-center w-10 h-10 bg-white/5 border border-white/10 text-gray-400 rounded-full hover:text-white hover:border-white/20 hover:bg-white/10 transition-all duration-300"
                 >
                   <Mail size={18} />
@@ -55,6 +60,16 @@ const Footer = () => {
                 <li>
                   <a href="#experience" className="text-gray-400 font-light hover:text-white hover:translate-x-1 inline-block transition-all duration-300">
                     Experience
+                  </a>
+                </li>
+                <li>
+                  <a href="#education" className="text-gray-400 font-light hover:text-white hover:translate-x-1 inline-block transition-all duration-300">
+                    Education
+                  </a>
+                </li>
+                <li>
+                  <a href="#certifications" className="text-gray-400 font-light hover:text-white hover:translate-x-1 inline-block transition-all duration-300">
+                    Certifications
                   </a>
                 </li>
                 <li>
@@ -79,8 +94,8 @@ const Footer = () => {
             <div>
               <h4 className="text-lg font-semibold mb-6 text-white tracking-wide">Get In Touch</h4>
               <div className="space-y-3 text-gray-400 font-light">
-                <p>Bogor, Indonesia</p>
-                <p>bagasstb@gmail.com</p>
+                <p>{profile.location}</p>
+                <p>{profile.email}</p>
               </div>
             </div>
           </div>
@@ -88,7 +103,7 @@ const Footer = () => {
           <div className="border-t border-white/10 pt-8">
             <div className="flex flex-col md:flex-row justify-between items-center">
               <p className="text-gray-500 text-sm mb-4 md:mb-0 font-light">
-                © {currentYear} Satrio Teleng Bagaskoro. All rights reserved.
+                © {currentYear} {profile.name}. All rights reserved.
               </p>
               <p className="text-gray-500 text-sm flex items-center font-light">
                 Made with <Heart className="w-4 h-4 mx-1.5 text-primary-500 animate-pulse" /> using React & Tailwind CSS

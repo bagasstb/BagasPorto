@@ -1,9 +1,11 @@
-import { ArrowDown, Github, Linkedin, Mail, Download, Check } from 'lucide-react'
+import { ArrowDown, Mail, Download, Check } from 'lucide-react'
+import { FaGithub, FaLinkedin } from 'react-icons/fa'
 import { useEffect, useState } from 'react'
+import { profile } from '../data/portfolio'
 
 const Hero = () => {
   const [text, setText] = useState('')
-  const fullText = "Bagas"
+  const fullText = profile.shortName
   const [showCursor, setShowCursor] = useState(true)
   const [showSuccess, setShowSuccess] = useState(false)
   const [downloaded, setDownloaded] = useState(false)
@@ -21,7 +23,7 @@ const Hero = () => {
     }, 150)
 
     return () => clearInterval(timer)
-  }, [])
+  }, [fullText])
 
   // Cursor blink effect
   useEffect(() => {
@@ -92,7 +94,7 @@ const Hero = () => {
           {/* Buttons */}
           <div className="flex flex-col sm:flex-row gap-5 justify-center mb-16 animate-fade-in-up animation-delay-600 w-full sm:w-auto">
             <a
-              href="/satrio-teleng-bagaskoro.pdf"
+              href={profile.resumeUrl}
               download
               onClick={handleDownload}
               className="btn-primary w-full sm:w-auto"
@@ -107,13 +109,29 @@ const Hero = () => {
 
           {/* Social links */}
           <div className="flex justify-center items-center gap-8 mb-16 animate-fade-in-up animation-delay-800">
-            <a href="https://www.linkedin.com/in/satrio-teleng-bagaskoro-077473126" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors hover:scale-110 duration-300">
-              <Linkedin size={28} />
+            <a
+              href={profile.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="text-gray-400 hover:text-white transition-colors hover:scale-110 duration-300"
+            >
+              <FaLinkedin size={28} />
             </a>
-            <a href="https://github.com/bagasstb" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors hover:scale-110 duration-300">
-              <Github size={28} />
+            <a
+              href={profile.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="text-gray-400 hover:text-white transition-colors hover:scale-110 duration-300"
+            >
+              <FaGithub size={28} />
             </a>
-            <a href="mailto:satrio.bagaskoro@email.com" className="text-gray-400 hover:text-white transition-colors hover:scale-110 duration-300">
+            <a
+              href={`mailto:${profile.email}`}
+              aria-label="Email"
+              className="text-gray-400 hover:text-white transition-colors hover:scale-110 duration-300"
+            >
               <Mail size={28} />
             </a>
           </div>
@@ -123,7 +141,7 @@ const Hero = () => {
 
       {/* Floating scroll indicator */}
       <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce-slow">
-        <a href="#about" className="text-gray-500 hover:text-white transition-colors">
+        <a href="#about" aria-label="Scroll to About section" className="text-gray-500 hover:text-white transition-colors">
           <ArrowDown size={24} />
         </a>
       </div>

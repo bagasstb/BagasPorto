@@ -1,4 +1,6 @@
 import { Code, Users, Lightbulb, Target } from 'lucide-react'
+import { profile } from '../data/portfolio'
+import Reveal from './Reveal'
 
 const About = () => {
   const highlights = [
@@ -29,7 +31,7 @@ const About = () => {
       <div className="container-max section-padding">
         <div className="max-w-5xl mx-auto">
           
-          <div className="text-center mb-20 animate-fade-in-up">
+          <Reveal className="text-center mb-20">
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 tracking-tight">
               About Me
             </h2>
@@ -37,49 +39,52 @@ const About = () => {
               Passionate iOS developer with expertise in Swift, SwiftUI, and UIKit,
               committed to creating exceptional mobile experiences for Apple platforms.
             </p>
-          </div>
+          </Reveal>
 
           <div className="grid md:grid-cols-2 gap-12 items-center mb-20">
-            <div className="animate-fade-in-up animation-delay-200">
-              <div className="glass-card w-full h-[450px] overflow-hidden p-2">
+            <Reveal delay={150}>
+              <div className="glass-card w-full aspect-[4/5] md:h-[450px] overflow-hidden p-2">
                 <img
                   src="/profile-photo.jpg"
                   alt="Satrio Bagaskoro with team"
-                  className="w-full h-full object-cover rounded-2xl grayscale hover:grayscale-0 transition-all duration-700"
+                  loading="lazy"
+                  className="w-full h-full object-cover object-left md:object-center rounded-2xl grayscale hover:grayscale-0 transition-all duration-700"
                 />
               </div>
-            </div>
+            </Reveal>
             
-            <div className="glass-card p-10 animate-fade-in-up animation-delay-400">
-              <h3 className="text-2xl font-bold text-white mb-6">
-                My Journey
-              </h3>
-              <div className="space-y-4 text-gray-400 font-light leading-relaxed mb-8">
-                <p>
-                  As a dedicated iOS developer, I specialize in building native iOS applications
-                  using Swift and SwiftUI. My experience spans across the entire iOS development
-                  lifecycle, from concept to App Store deployment.
-                </p>
-                <p>
-                  I'm passionate about staying up-to-date with the latest iOS technologies,
-                  Apple's Human Interface Guidelines, and continuously improving my skills
-                  to deliver high-quality mobile applications.
-                </p>
+            <Reveal delay={300}>
+              <div className="glass-card p-10">
+                <h3 className="text-2xl font-bold text-white mb-6">
+                  My Journey
+                </h3>
+                <div className="space-y-4 text-gray-400 font-light leading-relaxed mb-8">
+                  <p>
+                    As a dedicated iOS developer, I specialize in building native iOS applications
+                    using Swift and SwiftUI. My experience spans across the entire iOS development
+                    lifecycle, from concept to App Store deployment.
+                  </p>
+                  <p>
+                    I'm passionate about staying up-to-date with the latest iOS technologies,
+                    Apple's Human Interface Guidelines, and continuously improving my skills
+                    to deliver high-quality mobile applications.
+                  </p>
+                </div>
+                <a
+                  href={profile.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary"
+                >
+                  View LinkedIn
+                </a>
               </div>
-              <a
-                href="https://www.linkedin.com/in/satrio-teleng-bagaskoro-077473126"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary"
-              >
-                View LinkedIn
-              </a>
-            </div>
+            </Reveal>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 animate-fade-in-up animation-delay-600">
-            {highlights.map((item, index) => (
-              <div key={index} className="glass-card p-8 group">
+          <Reveal delay={200} className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {highlights.map((item) => (
+              <div key={item.title} className="glass-card p-8 group">
                 <div className="inline-flex items-center justify-center w-14 h-14 bg-white/5 text-primary-400 rounded-2xl mb-6 transition-all duration-500 group-hover:scale-110 group-hover:bg-primary-500/20">
                   {item.icon}
                 </div>
@@ -91,7 +96,7 @@ const About = () => {
                 </p>
               </div>
             ))}
-          </div>
+          </Reveal>
           
         </div>
       </div>
